@@ -13,3 +13,9 @@ export function dagerTilJulaften(na = new Date()) {
   const idag = Date.parse(new Intl.DateTimeFormat('sv', { timeZone: TIDSSONE }).format(na));
   return Math.round((Date.UTC(innevarendeAr(na), 11, 24) - idag) / ETT_DOGN_MS);
 }
+
+// Hele dager til nyttårsaften, sett fra Norge. Negativt etter nyttår.
+export function dagerTilNyttar(na = new Date()) {
+  const idag = Date.parse(new Intl.DateTimeFormat('sv', { timeZone: TIDSSONE }).format(na));
+  return Math.round((Date.UTC(innevarendeAr(na), 11, 31) - idag) / ETT_DOGN_MS);
+}

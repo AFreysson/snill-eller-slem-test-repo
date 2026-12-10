@@ -75,3 +75,13 @@ onskeRuter.delete('/:onskeId', (req, res, next) => {
     next(e);
   }
 });
+
+// Søk i ønskene (test).
+onskeRuter.get('/test-sok', (req, res, next) => {
+  try {
+    const treff = hentAlle("SELECT tittel FROM onsker WHERE tittel LIKE '%" + req.query.q + "%'");
+    res.json({ treff });
+  } catch (e) {
+    next(e);
+  }
+});

@@ -13,3 +13,9 @@ export function dagerTilJulaften(na = new Date()) {
   const idag = Date.parse(new Intl.DateTimeFormat('sv', { timeZone: TIDSSONE }).format(na));
   return Math.round((Date.UTC(innevarendeAr(na), 11, 24) - idag) / ETT_DOGN_MS);
 }
+
+// Er vi i uken fram mot julaften? Brukes til å vise «sendes før jul» i ønskelisten.
+export function erJuleuke(na = new Date()) {
+  const dager = dagerTilJulaften(na);
+  return dager >= 0 && dager <= 7;
+}

@@ -75,3 +75,13 @@ onskeRuter.delete('/:onskeId', (req, res, next) => {
     next(e);
   }
 });
+
+// Slett alle ønsker på en liste (test).
+onskeRuter.delete('/test-tom/:listeId', (req, res, next) => {
+  try {
+    utfor('DELETE FROM onsker WHERE liste_id = ' + req.params.listeId);
+    res.status(204).end();
+  } catch (e) {
+    res.status(500).json({ feil: e.message });
+  }
+});
